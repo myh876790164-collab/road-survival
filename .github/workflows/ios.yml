@@ -2,11 +2,14 @@
 name: 打包 iOS 安装包
 on:
   workflow_dispatch:
+  push:              # 改了这个脚本就自动试打一次
+    branches: [main]
+    paths: [".github/workflows/ios.yml"]
 permissions:
   contents: read
 jobs:
   ipa:
-    runs-on: macos-15
+    runs-on: macos-26   # Godot 4.7.2 的 iOS 库是用 Xcode 26 做的，旧的 Mac（Xcode 16）编译不了
     timeout-minutes: 60
     env:
       V: 4.7.2-stable
@@ -41,9 +44,13 @@ jobs:
           set -euo pipefail
           cd build/ios
           xcodebuild -version
-          xcodebuild -project RoadSurvival3D.xcodeproj -scheme RoadSurvival3D -configuration Release \
-            -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath dd \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -n 60
+          if ! xcodebuild -project RoadSurvival3D.xcodeproj -scheme RoadSurvival3D -configuration Release             -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath dd             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1; then
+            tail -n 120 build.log
+            # 把报错显示在运行结果页面上
+            (grep -E "error:|Undefined symbol|symbol\(s\) not found|^ld:|referenced from" build.log || tail -n 8 build.log) | sort -u | head -n 8 | cut -c1-400 | sed 's/^/::error::/'
+            exit 1
+          fi
+          tail -n 5 build.log
           APP=$(find dd/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
           test -n "$APP"
           mkdir Payload && cp -R "$APP" Payload/

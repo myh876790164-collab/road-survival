@@ -17,7 +17,7 @@
 
 ## 安装包和手机（2026-12-07）
 - Windows：`sh tools/build_win.sh` → `build/RoadSurvival3D-Setup-版本.exe`（导出模板在 `%APPDATA%\Godot\export_templates\4.7.2.stable`，只解压了 Windows 64 位和 iOS；Inno Setup 在 `C:\Users\myh87\Tools\InnoSetup`）。版本号改 `project.godot`、`tools/setup.iss`、`export_presets.cfg` 三处。
-- iOS：`.github/workflows/ios.yml` 在云端 Mac 上打没签名的 ipa（手动点 Run workflow）。在 Windows 上能试到「导出 Xcode 工程」这一步：`--export-release iOS build/ios/RoadSurvival3D.ipa`。给用户的步骤在 `tasks/安装包说明.md`。
+- iOS：`.github/workflows/ios.yml` 在云端 Mac 上打没签名的 ipa（手动点 Run workflow；改了 ios.yml 推上去也会自动跑）。云端 Mac 的 Xcode 不能比 Godot 模板用的旧（4.7.2 要 Xcode 26）。仓库：github.com/myh876790164-collab/road-survival。在 Windows 上能试到「导出 Xcode 工程」这一步：`--export-release iOS build/ios/RoadSurvival3D.ipa`。给用户的步骤在 `tasks/安装包说明.md`。
 - 存档文件夹是 `%APPDATA%\RoadSurvival3D`（`_move_old_save()` 第一次会从旧位置抄过来）。
 - `main.phone`：手机，或者测试参数 `phone`（电脑上假装是有刘海的手机）。手机用自带字体 `assets/font/NotoSansSC.ttf`（新 iPhone 的苹方读不了）、默认中画质、没有 SSAO / 全屏 / 退出按钮。测手机画面：`Godot…console.exe --path . --rendering-method mobile --resolution 1560x720（或 540x1170）-- fresh testsave phone shot=… at=5`。
 - 避开刘海：`CanvasLayer` 下面铺满的 Control 会自动缩进（`_safe_one`），里面铺满的 ColorRect 自动补满全屏；所以新界面的根节点照常用 FULL_RECT 就行。
