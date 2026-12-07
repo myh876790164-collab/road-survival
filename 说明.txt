@@ -1,0 +1,5 @@
+NotoSansSC.ttf：Noto Sans SC（思源黑体）的精简版，只留常用汉字，字重固定为 500。
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: https://openfontlicense.org
+可以免费用在游戏里（包括收费的游戏），只是不能单独卖这个字体。
